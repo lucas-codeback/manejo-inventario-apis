@@ -1,0 +1,20 @@
+from fastapi import FastAPI, HTTPException
+from sqlalchemy import text
+from database import engine
+
+app = FastAPI(title="inventario")
+
+@app.get("/")
+def root():
+    return {"mensaje":"Api funcionando"}
+
+@app.get("/db")
+def check_db():
+    try:
+        with engine.connect() as connection:
+            db_name = connection.execute(text("SELECT DATABASE()")).scalar()
+            return {"conexion:":"ok","base de datos":db_name}
+    except Exception as e:
+        print(e)
+        raise HTTPException(status_code=503, detail="no se pudo conectar a la base de datos")
+
