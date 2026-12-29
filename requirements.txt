@@ -1,0 +1,6 @@
+fastapi          #El framework: rutas, validación y /docs
+uvicorn[standar] #El servidor que mantiene la app encendida
+sqlalchemy       #Abre la conexión a MySQL y ejecuta tu SQL
+pymysql          #El «traductor» entre SQLAlchemy y MySQL
+cryptography     #Lo necesita pymysql para conectarse a MySQL 8
+python-dotenv    #Lee el archivo .env con tus claves
