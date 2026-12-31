@@ -1,11 +1,12 @@
 from fastapi import FastAPI, HTTPException
 from sqlalchemy import text
 from database import engine
-from routers import categories, products
+from routers import categories, products, movements
 
 app = FastAPI(title="inventario")
 app.include_router(categories.router)
 app.include_router(products.router)
+app.include_router(movements.router)
 
 
 @app.get("/")
