@@ -1,9 +1,12 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Depends
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
 from database import engine
 from schemas import Product, ProductCreate
+
+from security import get_current_user
+
 
 router = APIRouter(tags=["products"])
 
@@ -18,7 +21,7 @@ def get_products():
 
 
 @router.post("/products", response_model=Product, status_code=status.HTTP_201_CREATED)
-def post_product(product: ProductCreate):
+def post_product(product: ProductCreate, current_user: dict = Depends(get_current_user)):
     
     data = product.model_dump() #para simplificar el codigo, omitiendo lo redundante de escribir lo mismo 2 veces
     
@@ -42,7 +45,7 @@ def post_product(product: ProductCreate):
 
 
 @router.put("/products/{product_id}", response_model=Product)
-def mod_product(product_id: int, product: ProductCreate):
+def mod_product(product_id: int, product: ProductCreate, current_user: dict = Depends(get_current_user)):
     
     data = {"product_id":product_id, **product.model_dump()}
     
@@ -72,7 +75,7 @@ def mod_product(product_id: int, product: ProductCreate):
 
 
 @router.delete("/products/{product_id}")
-def del_product(product_id: int):
+def del_product(product_id: int, current_user: dict = Depends(get_current_user)):
     try:
         with engine.begin() as connection:
             result = connection.execute(

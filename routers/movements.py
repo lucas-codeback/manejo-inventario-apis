@@ -1,8 +1,10 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Depends
 from sqlalchemy import  text
 from sqlalchemy.exc import IntegrityError
 from database import engine
 from schemas import Movement, MovementCreate
+
+from security import get_current_user
 
 
 router = APIRouter(tags=["movements"])
@@ -17,7 +19,7 @@ def get_move():
 
 
 @router.post("/movements", status_code=status.HTTP_201_CREATED)
-def post_move(movement: MovementCreate):
+def post_move(movement: MovementCreate, current_user: dict = Depends(get_current_user)):
     try:
         with engine.begin() as connection:
             result = connection.execute(
